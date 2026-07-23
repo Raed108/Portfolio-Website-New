@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Github, Linkedin, Mail, Download, ArrowDown } from "lucide-react";
 import { personalInfo } from "@/data/portfolio";
-import resumePdf from "@assets/Raed_s_Resume_(14)_1784657339643.pdf?url";
+import resumePdf from "@assets/Raed_Joumaa_Resume.pdf?url";
 
 export default function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
