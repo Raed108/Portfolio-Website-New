@@ -42,7 +42,7 @@ export default function ResumeDropdown({
     down: "top-full left-0 mt-2",
     up: "bottom-full left-0 mb-2",
     right: "top-0 left-full ml-2",
-    left: "-top-9 right-full mr-2",
+    left: "top-0 translate-y-0 lg:-translate-y-8 right-full mr-2 sm:top-0 sm:right-full sm:mr-2 sm:bottom-auto sm:mt-0 max-sm:bottom-full max-sm:top-auto max-sm:right-auto max-sm:left-0 max-sm:mb-2",
   };
 
   return (
