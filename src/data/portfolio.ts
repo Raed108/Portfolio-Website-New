@@ -1,3 +1,6 @@
+import resumeSwe from "@assets/Raed_s_Resume_SWE.pdf?url";
+import resumeAi from "@assets/Raed_s_Resume_AI.pdf?url";
+
 export const personalInfo = {
   name: "Raed Joumaa",
   tagline: "Software / AI Engineer building Agentic AI systems and distributed Software platforms",
@@ -6,6 +9,11 @@ export const personalInfo = {
   linkedin: "https://www.linkedin.com/in/raed-joumaa-aa4b1b249",
   location: "New Cairo, Egypt",
 };
+
+export const resumes = [
+  { label: "Software Engineering", filename: "Raed_Joumaa_Resume_SWE.pdf", href: resumeSwe },
+  { label: "AI Engineering", filename: "Raed_Joumaa_Resume_AI.pdf", href: resumeAi },
+];
 
 export const skills = {
   languages: ["Java", "Python", "Go", "TypeScript", "JavaScript", "SQL", "C/C++"],

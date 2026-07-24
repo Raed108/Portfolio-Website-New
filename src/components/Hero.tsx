@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Github, Linkedin, Mail, Download, ArrowDown } from "lucide-react";
-import { personalInfo } from "@/data/portfolio";
-import resumePdf from "@assets/Raed_Joumaa_Resume.pdf?url";
+import ResumeDropdown from "@/components/ResumeDropdown";
+import { personalInfo, resumes } from "@/data/portfolio";
 
 export default function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -183,18 +183,10 @@ export default function Hero() {
 
           {/* CTAs */}
           <div
-            className="animate-fade-in-up flex flex-wrap items-center gap-3 mb-10"
+            className="animate-fade-in-up relative z-20 flex flex-wrap items-center gap-3 mb-10"
             style={{ animationDelay: "0.3s" }}
           >
-            <a
-              href={resumePdf}
-              download="Raed_Joumaa_Resume.pdf"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground rounded-lg font-semibold text-sm hover:bg-primary/90 transition-all hover:scale-[1.02] active:scale-[0.98]"
-              data-testid="hero-resume-download"
-            >
-              <Download size={16} />
-              Download Resume
-            </a>
+            <ResumeDropdown options={resumes} direction="right" />
             <button
               onClick={scrollToContact}
               className="inline-flex items-center gap-2 px-5 py-2.5 border border-border bg-card/50 text-foreground rounded-lg font-semibold text-sm hover:bg-muted/60 hover:border-primary/40 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"

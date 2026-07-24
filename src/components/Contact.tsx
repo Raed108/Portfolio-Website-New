@@ -1,7 +1,7 @@
 import { useRef, useEffect } from "react";
 import { Github, Linkedin, Mail, MapPin, Download } from "lucide-react";
-import { personalInfo } from "@/data/portfolio";
-import resumePdf from "@assets/Raed_Joumaa_Resume.pdf?url";
+import ResumeDropdown from "@/components/ResumeDropdown";
+import { personalInfo, resumes } from "@/data/portfolio";
 
 export default function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -127,15 +127,7 @@ export default function Contact() {
             Raed Joumaa — Software / AI Engineer
           </p>
           <div className="flex items-center gap-4">
-            <a
-              href={resumePdf}
-              download="Raed_Joumaa_Resume.pdf"
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
-              data-testid="footer-resume-download"
-            >
-              <Download size={14} />
-              Resume PDF
-            </a>
+            <ResumeDropdown options={resumes} variant="ghost" direction="left" />
             <a
               href={personalInfo.github}
               target="_blank"
