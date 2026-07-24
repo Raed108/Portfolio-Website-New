@@ -274,7 +274,7 @@ export const education = {
   institution: "German University in Cairo (GUC)",
   location: "New Cairo, Egypt",
   period: "Oct 2021 – Jun 2026",
-  gpa: "1.6 (German scale — equivalent to A−)",
+  gpa: "1.6/5.0 (approximately 3.6/4.0 U.S. equivalent)",
   thesis: {
     title: "Integrating Constraints in Multimodal AI Assistant Outputs",
     grade: "A+ — 100%",
@@ -293,7 +293,7 @@ export const chatbotResponses: Record<string, string> = {
   about:
     "Raed Joumaa is a Computer Science and Engineering student at the German University in Cairo (graduating June 2026), specializing in SSoftware Engineering and applied AI. He builds distributed systems with Java/Spring Boot and Kubernetes, and agentic AI pipelines using Python, LangChain, RAG, and GraphRAG. He's known for shipping full production systems, not just tutorials — from a 5-microservice Kubernetes platform to a production agentic content pipeline.",
   education:
-    "Raed is completing his BSc in Computer Science and Engineering at the German University in Cairo (GUC), with an expected graduation in June 2026. His GPA is 1.6 on the German scale (equivalent to A−). His bachelor thesis — \"Integrating Constraints in Multimodal AI Assistant Outputs\" — was graded A+ (100%). The thesis focuses on applying logical constraint validation to multimodal AI systems combining text-to-image generation and CLIP-based output verification.",
+    "Raed is completing his BSc in Computer Science and Engineering at the German University in Cairo (GUC), with an expected graduation in June 2026. His GPA is 1.6/5.0 on the German scale (approximately 3.6/4.0 U.S. equivalent). His bachelor thesis — \"Integrating Constraints in Multimodal AI Assistant Outputs\" — was graded A+ (100%). The thesis focuses on applying logical constraint validation to multimodal AI systems combining text-to-image generation and CLIP-based output verification.",
   experience:
     "Raed has 4 professional roles:\n\n• Machine Learning Intern at GTC (Sep–Oct 2025, Remote): Built and deployed an end-to-end ML solution in a team-based industry simulation.\n\n• Software Developer at The Study Vista (Sep 2024–Jul 2025, Cairo): Developed a production Next.js website with automated email workflows.\n\n• Backend Developer (Java) at Code Alpha (Sep 2023–Jan 2024, Remote): Built a student grade-tracking system and a hotel reservation system.\n\n• Junior CS Teaching Assistant at GUC (Sep 2022–May 2024): Supported professors with tutorials, grading, and student mentorship.",
   projects:

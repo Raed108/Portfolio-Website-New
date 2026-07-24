@@ -9,71 +9,115 @@ export default function Hero() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
     let animFrame: number;
+    let resizeTimer: number;
     const dots: { x: number; y: number; vx: number; vy: number; r: number }[] = [];
-    const isDark = document.documentElement.classList.contains("dark");
+
+    // Mobile / touch detection: reduce work for weaker GPUs
+    const isTouch = window.matchMedia("(pointer: coarse)").matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, isTouch ? 2 : 3);
+    const count = isTouch ? 30 : 55;
+    const linkDist = isTouch ? 80 : 120;
+    const maxLinksPerDot = isTouch ? 3 : 5;
 
     const resize = () => {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-    };
-    resize();
-    window.addEventListener("resize", resize);
+      const rect = canvas.getBoundingClientRect();
+      const width = Math.max(1, Math.floor(rect.width));
+      const height = Math.max(1, Math.floor(rect.height));
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = 60;
-    for (let i = 0; i < count; i++) {
-      dots.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.3,
-        vy: (Math.random() - 0.5) * 0.3,
-        r: Math.random() * 1.5 + 0.5,
+      // Keep dots inside the new logical bounds
+      dots.forEach((dot) => {
+        dot.x = Math.min(dot.x, width);
+        dot.y = Math.min(dot.y, height);
       });
-    }
+    };
+
+    const initDots = () => {
+      const width = canvas.width / dpr;
+      const height = canvas.height / dpr;
+      dots.length = 0;
+      for (let i = 0; i < count; i++) {
+        dots.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * (isTouch ? 0.4 : 0.3),
+          vy: (Math.random() - 0.5) * (isTouch ? 0.4 : 0.3),
+          r: Math.random() * 1.5 + 0.5,
+        });
+      }
+    };
+
+    resize();
+    initDots();
+
+    const handleResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resize();
+      }, 100);
+    };
+    window.addEventListener("resize", handleResize);
+
+    const accentDark = "rgba(0, 212, 212, ";
+    const accentLight = "rgba(37, 99, 235, ";
 
     const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const accentDark = "rgba(0, 212, 212, ";
-      const accentLight = "rgba(37, 99, 235, ";
+      const width = canvas.width / dpr;
+      const height = canvas.height / dpr;
       const accent = document.documentElement.classList.contains("dark") ? accentDark : accentLight;
 
-      dots.forEach((dot) => {
+      ctx.clearRect(0, 0, width, height);
+
+      // Update dots
+      for (const dot of dots) {
         dot.x += dot.vx;
         dot.y += dot.vy;
-        if (dot.x < 0 || dot.x > canvas.width) dot.vx *= -1;
-        if (dot.y < 0 || dot.y > canvas.height) dot.vy *= -1;
+        if (dot.x < 0 || dot.x > width) dot.vx *= -1;
+        if (dot.y < 0 || dot.y > height) dot.vy *= -1;
+      }
 
+      // Draw links with a capped number of checks per dot to avoid O(n²) cost
+      for (let i = 0; i < dots.length; i++) {
+        let linksDrawn = 0;
+        for (let j = i + 1; j < dots.length && linksDrawn < maxLinksPerDot; j++) {
+          const dx = dots[i].x - dots[j].x;
+          const dy = dots[i].y - dots[j].y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < linkDist * linkDist) {
+            const dist = Math.sqrt(distSq);
+            ctx.beginPath();
+            ctx.moveTo(dots[i].x, dots[i].y);
+            ctx.lineTo(dots[j].x, dots[j].y);
+            ctx.strokeStyle = accent + (1 - dist / linkDist) * 0.15 + ")";
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+            linksDrawn++;
+          }
+        }
+      }
+
+      // Draw dots on top
+      for (const dot of dots) {
         ctx.beginPath();
         ctx.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
         ctx.fillStyle = accent + "0.4)";
         ctx.fill();
-      });
-
-      for (let i = 0; i < dots.length; i++) {
-        for (let j = i + 1; j < dots.length; j++) {
-          const dx = dots[i].x - dots[j].x;
-          const dy = dots[i].y - dots[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
-            ctx.beginPath();
-            ctx.moveTo(dots[i].x, dots[i].y);
-            ctx.lineTo(dots[j].x, dots[j].y);
-            ctx.strokeStyle = accent + (1 - dist / 120) * 0.15 + ")";
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
-          }
-        }
       }
 
       animFrame = requestAnimationFrame(draw);
     };
 
     draw();
+
     return () => {
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", handleResize);
+      window.clearTimeout(resizeTimer);
       cancelAnimationFrame(animFrame);
     };
   }, []);

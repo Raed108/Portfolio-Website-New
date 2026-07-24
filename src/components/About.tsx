@@ -68,7 +68,7 @@ export default function About() {
             <div className="grid grid-cols-2 gap-4">
               {[
                 { label: "Degree", value: "BSc CS&E" },
-                { label: "GPA", value: "1.6 (A−)" },
+                { label: "GPA", value: "1.6/5.0 (approximately 3.6/4.0 U.S. equivalent)" },
                 { label: "Focus", value: "Software / AI" },
                 { label: "Location", value: "Cairo, Egypt" },
               ].map((item) => (

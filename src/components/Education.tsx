@@ -106,7 +106,7 @@ export default function Education() {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0" />
-                  1.6 GPA on a German 1–5 scale is equivalent to an A− (top 10%)
+                  1.6 GPA on a German scale is approximately 3.6/4.0 U.S. equivalent
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0" />
