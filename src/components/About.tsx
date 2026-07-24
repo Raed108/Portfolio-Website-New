@@ -59,7 +59,7 @@ export default function About() {
               real-time observability. Not tutorials — shipped, working systems.
             </p>
             <p>
-              Currently finishing my BSc at the German University in Cairo, where my thesis on multimodal AI
+              I have finished my BSc at the German University in Cairo, where my thesis on multimodal AI
               assistant constraint integration earned an A+ (100%).
             </p>
           </div>
